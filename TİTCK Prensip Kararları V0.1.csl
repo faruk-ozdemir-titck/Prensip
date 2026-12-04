@@ -1,0 +1,431 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" delimiter-precedes-last="always" demote-non-dropping-particle="sort-only" initialize-with="" initialize-with-hyphen="false" name-as-sort-order="all" name-delimiter=", " names-delimiter=", " sort-separator=" " version="1.0" default-locale="tr-TR">
+  <info>
+    <title>TİTCK Prensip Kararları</title>
+    <title-short>TİTCK AMA</title-short>
+    <id>http://www.zotero.org/styles/titck-prensip-kararlari</id>
+    <link href="http://www.zotero.org/styles/american-medical-association" rel="self"/>
+    <link href="https://www.amamanualofstyle.com/" rel="documentation"/>
+    <category citation-format="numeric"/>
+    <category field="medicine"/>
+    <category field="science"/>
+    <summary>AMA 11. Baskı temel alınarak hazırlanmış TİTCK Prensip Kararları atıf stili. NOT: Ürün KÜB ve KT atıfları yalnızca 'Report' (Rapor) türü üzerinden yapılır (Title: Ürün Adı | Report Type: Kısa Ürün Bilgisi / Kullanma Talimatı | Institution: Ruhsat Sahibi Firma | Series: Otorite [TİTCK, FDA, EMA] | Date: Yayın Tarihi).</summary>
+    <updated>2026-12-04T20:15:00+03:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
+  </info>
+  <locale xml:lang="tr">
+    <date form="text">
+      <date-part name="day" suffix=" "/>
+      <date-part name="month" suffix=" "/>
+      <date-part name="year"/>
+    </date>
+    <terms>
+      <term name="et-al">ve ark.</term>
+      <term name="and">ve</term>
+      <term name="in">İçinde:</term>
+      <term name="cited">Erişim tarihi:</term>
+      <term name="presented at">Sunulduğu yer:</term>
+      <term form="short" name="editor">
+        <single>ed.</single>
+        <multiple>ed.</multiple>
+      </term>
+      <term form="short" name="edition">Baskı</term>
+      <term form="short" name="page">
+        <single>s.</single>
+        <multiple>s.</multiple>
+      </term>
+      <term form="short" name="volume">Cilt</term>
+      <term form="short" name="part">Bölüm</term>
+      <term form="short" name="section">
+        <single>kısım</single>
+        <multiple>kısımlar</multiple>
+      </term>
+      <term form="short" name="supplement">
+        <single>Ek</single>
+        <multiple>Ek</multiple>
+      </term>
+    </terms>
+  </locale>
+  <macro name="label-collection-number">
+    <group delimiter=" ">
+      <choose>
+        <if is-numeric="collection-number">
+          <label form="short" variable="collection-number"/>
+        </if>
+      </choose>
+      <text variable="collection-number"/>
+    </group>
+  </macro>
+  <macro name="label-edition">
+    <group delimiter=" ">
+      <choose>
+        <if is-numeric="edition">
+          <number form="ordinal" variable="edition"/>
+          <label form="short" text-case="capitalize-first" variable="edition"/>
+        </if>
+        <else>
+          <text variable="edition"/>
+        </else>
+      </choose>
+    </group>
+  </macro>
+  <macro name="label-number">
+    <group delimiter=": ">
+      <choose>
+        <if type="standard"/>
+        <else-if is-numeric="number" match="any" type="legislation patent regulation">
+          <label form="short" variable="number"/>
+        </else-if>
+      </choose>
+      <text variable="number"/>
+    </group>
+  </macro>
+  <macro name="label-page">
+    <group delimiter=" ">
+      <label form="short" plural="never" variable="page"/>
+      <text variable="page"/>
+    </group>
+  </macro>
+  <macro name="label-part-number-capitalized">
+    <group delimiter=" ">
+      <choose>
+        <if is-numeric="part-number">
+          <text form="short" term="part" text-case="capitalize-first"/>
+        </if>
+      </choose>
+      <text variable="part-number"/>
+    </group>
+  </macro>
+  <macro name="label-supplement-number">
+    <group delimiter=" ">
+      <choose>
+        <if is-numeric="supplement-number">
+          <text form="short" strip-periods="true" term="supplement" text-case="capitalize-first"/>
+        </if>
+      </choose>
+      <text text-case="capitalize-first" variable="supplement-number"/>
+    </group>
+  </macro>
+  <macro name="label-volume-capitalized">
+    <group delimiter=" ">
+      <choose>
+        <if is-numeric="volume">
+          <label form="short" text-case="capitalize-first" variable="volume"/>
+        </if>
+      </choose>
+      <text variable="volume"/>
+    </group>
+  </macro>
+  <macro name="author">
+    <names variable="author">
+      <label form="short" prefix=", "/>
+      <substitute>
+        <names variable="editor-translator"/>
+        <names variable="editor translator"/>
+        <names variable="editor"/>
+        <names variable="collection-editor"/>
+      </substitute>
+    </names>
+  </macro>
+  <macro name="title">
+    <group delimiter=" ">
+      <choose>
+        <if type="webpage" variable="container-title">
+          <text variable="title"/>
+        </if>
+        <else-if match="any" type="book thesis">
+          <text font-style="italic" variable="title"/>
+        </else-if>
+        <else-if type="report">
+          <choose>
+            <if variable="genre">
+              <text variable="title"/>
+            </if>
+            <else>
+              <text font-style="italic" variable="title"/>
+            </else>
+          </choose>
+        </else-if>
+        <else>
+          <text variable="title"/>
+        </else>
+      </choose>
+      <choose>
+        <if type="report">
+          <text prefix="[" suffix="]" variable="genre"/>
+        </if>
+      </choose>
+    </group>
+  </macro>
+  <macro name="container-preposition">
+    <choose>
+      <if match="any" type="chapter paper-conference entry-dictionary entry-encyclopedia">
+        <text term="in" text-case="capitalize-first"/>
+      </if>
+    </choose>
+  </macro>
+  <macro name="secondary-authors">
+    <names variable="editor">
+      <label form="short" prefix=", "/>
+    </names>
+  </macro>
+  <macro name="container-title">
+    <group delimiter=". ">
+      <choose>
+        <if type="webpage">
+          <text variable="container-title"/>
+        </if>
+        <else-if variable="container-title">
+          <group delimiter=". ">
+            <choose>
+              <if match="any" type="article-journal review review-book">
+                <text font-style="italic" form="short" strip-periods="true" variable="container-title"/>
+              </if>
+              <else-if match="any" type="chapter paper-conference entry-dictionary entry-encyclopedia">
+                <text font-style="italic" variable="container-title"/>
+              </else-if>
+              <else>
+                <text variable="container-title"/>
+              </else>
+            </choose>
+            <text macro="label-edition"/>
+          </group>
+        </else-if>
+        <else-if match="any" type="bill legislation">
+          <group delimiter=". ">
+            <text variable="container-title"/>
+            <group delimiter=" ">
+              <text form="short" term="section" text-case="capitalize-first"/>
+              <text variable="section"/>
+            </group>
+          </group>
+          <text variable="number"/>
+        </else-if>
+        <else-if type="speech">
+          <group delimiter=" ">
+            <text term="presented at"/>
+            <text variable="event"/>
+          </group>
+        </else-if>
+        <else>
+          <group delimiter=", ">
+            <text macro="label-volume-capitalized"/>
+            <text variable="volume-title"/>
+          </group>
+          <group delimiter=", ">
+            <text macro="label-part-number-capitalized"/>
+            <text variable="part-title"/>
+          </group>
+        </else>
+      </choose>
+    </group>
+  </macro>
+  <macro name="place-of-publication">
+    <choose>
+      <if type="speech"/>
+      <else>
+        <text variable="publisher-place"/>
+      </else>
+    </choose>
+  </macro>
+  <!-- Yayıncı / Ruhsat Sahibi Firma -->
+  <macro name="publisher">
+    <choose>
+      <if match="none" type="article-journal article-magazine article-newspaper periodical post-weblog review review-book">
+        <group delimiter=": ">
+          <text macro="place-of-publication"/>
+          <text variable="publisher"/>
+        </group>
+      </if>
+    </choose>
+  </macro>
+  <!-- Tarih ve Otorite Onay/Yayımlanma Cümlesi -->
+  <macro name="date">
+    <group delimiter=" ">
+      <choose>
+        <if match="any" type="article-journal article-magazine periodical review review-book">
+          <date date-parts="year" form="numeric" variable="issued"/>
+        </if>
+        <else-if match="any" type="article-newspaper post-weblog webpage">
+          <date form="text" variable="issued"/>
+        </else-if>
+        <else-if match="any" type="bill legislation">
+          <date form="text" variable="issued"/>
+        </else-if>
+        <else-if type="report">
+          <choose>
+            <if variable="genre">
+              <group delimiter=" ">
+                <choose>
+                  <if variable="collection-title">
+                    <text variable="collection-title"/>
+                    <text value="tarafından"/>
+                  </if>
+                </choose>
+                <date form="text" variable="issued"/>
+                <text value="tarihinde yayımlandı"/>
+              </group>
+            </if>
+            <else>
+              <date date-parts="year" form="numeric" variable="issued"/>
+            </else>
+          </choose>
+        </else-if>
+        <else-if type="patent">
+          <group delimiter=", ">
+            <text variable="number"/>
+            <date date-parts="year" form="numeric" variable="issued"/>
+          </group>
+        </else-if>
+        <else-if type="speech">
+          <group delimiter="; ">
+            <date form="text" variable="issued"/>
+            <text variable="event-place"/>
+          </group>
+        </else-if>
+        <else>
+          <date date-parts="year" form="numeric" variable="issued"/>
+        </else>
+      </choose>
+    </group>
+  </macro>
+  <macro name="identifier-serial">
+    <choose>
+      <if match="any" type="article-journal article-magazine periodical post-weblog review review-book">
+        <group delimiter=":">
+          <group>
+            <text variable="collection-title"/>
+            <text variable="volume"/>
+            <group delimiter=" " prefix="(" suffix=")">
+              <text variable="issue"/>
+              <text macro="label-supplement-number"/>
+            </group>
+          </group>
+          <text macro="location-pagination-serial"/>
+        </group>
+      </if>
+    </choose>
+  </macro>
+  <macro name="date-of-citation">
+    <choose>
+      <if variable="URL">
+        <choose>
+          <if type="article-journal" variable="DOI"/>
+          <else>
+            <group delimiter=" ">
+              <text term="cited"/>
+              <date form="text" variable="accessed"/>
+            </group>
+          </else>
+        </choose>
+      </if>
+    </choose>
+  </macro>
+  <macro name="location-pagination-monographic">
+    <group delimiter=" ">
+      <choose>
+        <if match="any" type="article-journal article-magazine article-newspaper review review-book book"/>
+        <else>
+          <text macro="label-page"/>
+        </else>
+      </choose>
+    </group>
+  </macro>
+  <macro name="location-pagination-serial">
+    <choose>
+      <if variable="number">
+        <text variable="number"/>
+      </if>
+      <else>
+        <text variable="page"/>
+      </else>
+    </choose>
+  </macro>
+  <macro name="series">
+    <choose>
+      <if match="any" type="article-journal article-magazine article-newspaper periodical post-weblog review review-book report"/>
+      <else-if variable="collection-title">
+        <group delimiter=". " prefix="(" suffix=")">
+          <names variable="collection-editor">
+            <label form="short" prefix=", "/>
+          </names>
+          <group delimiter="; ">
+            <text variable="collection-title"/>
+            <text macro="label-collection-number"/>
+          </group>
+        </group>
+      </else-if>
+    </choose>
+  </macro>
+  <macro name="report-number">
+    <choose>
+      <if type="report" variable="number">
+        <group delimiter=" ">
+          <choose>
+            <if match="none" variable="genre">
+              <text macro="label-number"/>
+            </if>
+          </choose>
+        </group>
+      </if>
+    </choose>
+  </macro>
+  <macro name="availability">
+    <group delimiter=". ">
+      <text macro="date-of-citation"/>
+      <choose>
+        <if variable="DOI">
+          <text prefix="doi:" variable="DOI"/>
+        </if>
+        <else-if variable="URL">
+          <text variable="URL"/>
+        </else-if>
+      </choose>
+    </group>
+  </macro>
+  <citation collapse="citation-number">
+    <sort>
+      <key variable="citation-number"/>
+    </sort>
+    <layout delimiter="," vertical-align="sup">
+      <text variable="citation-number"/>
+    </layout>
+  </citation>
+  <macro name="bibliography">
+    <group delimiter=" ">
+      <group delimiter=". " suffix=".">
+        <text macro="author"/>
+        <text macro="title"/>
+        <choose>
+          <if match="none" variable="container-title">
+            <text macro="label-edition"/>
+          </if>
+        </choose>
+        <group delimiter=" ">
+          <text macro="container-preposition"/>
+          <group delimiter=". ">
+            <text macro="secondary-authors"/>
+            <text macro="container-title"/>
+          </group>
+        </group>
+        <group delimiter=". ">
+          <text macro="publisher"/>
+          <group delimiter=";">
+            <text macro="date"/>
+            <text macro="identifier-serial"/>
+          </group>
+        </group>
+        <text macro="location-pagination-monographic"/>
+        <text macro="series"/>
+        <text macro="report-number"/>
+      </group>
+      <text macro="availability"/>
+    </group>
+  </macro>
+  <bibliography et-al-min="7" et-al-use-first="3" second-field-align="flush">
+    <layout>
+      <text suffix="." variable="citation-number"/>
+      <text macro="bibliography"/>
+    </layout>
+  </bibliography>
+</style>
