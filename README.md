@@ -15,8 +15,9 @@ Bu depo (repository), **AMA 11. Baskı (American Medical Association)** standart
 
 ### Mendeley Reference Manager
 1. Mendeley'i açın ve üst menüden **Citation Style > More Styles > Custom** sekmesine gidin.
-2. Bu depodaki `.csl` dosyasının **Raw** (ham) GitHub URL'sini yapıştırın ve **Update** butonuna tıklayın.
-3. Word'deki **Mendeley Cite** eklentisinden **TİTCK Prensip Kararları** stilini seçin.
+2. Aşağıdaki **Raw** (ham) GitHub URL'sini kopyalayıp yapıştırın ve **Update** butonuna tıklayın:
+`https://raw.githubusercontent.com/faruk-ozdemir-titck/Prensip/refs/heads/main/T%C4%B0TCK%20Prensip%20Kararlar%C4%B1%20V0.1.csl`
+4. Word'deki **Mendeley Cite** eklentisinden **TİTCK Prensip Kararları** stilini seçin.
 
 ---
 
