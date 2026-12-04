@@ -7,17 +7,19 @@ Bu depo (repository), **AMA 11. Baskı (American Medical Association)** standart
 ## 1. Kurulum
 
 ### Zotero (Önerilen – Tam Uyumlu)
-1. Depodaki `titck-prensip-kararlari.csl` dosyasını bilgisayarınıza indirin.
+1. Depodaki `TİTCK Prensip Kararları V0.1.csl` dosyasını bilgisayarınıza indirin.
 2. Zotero'yu açın ve **Düzenle (Edit) > Ayarlar (Settings)** *(Mac için Zotero > Settings)* menüsüne girin.
 3. **Alıntı (Cite)** sekmesine geçin ve stil listesinin altındaki **`+`** butonuna tıklayın.
-4. İndirdiğiniz `titck-prensip-kararlari.csl` dosyasını seçin.
+4. İndirdiğiniz `TİTCK Prensip Kararları V0.1.csl` dosyasını seçin.
 5. Word veya Google Dokümanlar'daki Zotero eklentisinde **Document Preferences** üzerinden **TİTCK Prensip Kararları** stilini seçin.
 
 ### Mendeley Reference Manager
 1. Mendeley'i açın ve üst menüden **Citation Style > More Styles > Custom** sekmesine gidin.
 2. Aşağıdaki **Raw** (ham) GitHub URL'sini kopyalayıp yapıştırın ve **Update** butonuna tıklayın:
+
 `https://raw.githubusercontent.com/faruk-ozdemir-titck/Prensip/refs/heads/main/T%C4%B0TCK%20Prensip%20Kararlar%C4%B1%20V0.1.csl`
-4. Word'deki **Mendeley Cite** eklentisinden **TİTCK Prensip Kararları** stilini seçin.
+
+3. Word'deki **Mendeley Cite** eklentisinden **TİTCK Prensip Kararları** stilini seçin.
 
 ---
 
@@ -41,7 +43,7 @@ Yeni kayıt eklerken yeşil **`+`** butonundan **Rapor (Report)** türünü seç
 | **Yazar** *(Author)* | **BOŞ BIRAKIN** | *(Boş bırakılacak; firma adı buraya yazılmaz)* |
 | **Rapor Türü** *(Report Type)* | Belge Türü | `Kısa Ürün Bilgisi` veya `Kullanma Talimatı` *(Yabancı ise: `Prescribing Information` / `Summary of Product Characteristics`)* |
 | **Kurum** *(Institution)* | Ruhsat Sahibi Firma Tam Adı | `Atabay Kimya San. ve Tic. A.Ş.` |
-| **Dizi** *(Series)* | Onaylayan Sağlık Otoritesi | `TİTCK` *(veya `FDA`, `EMA`)* |
+| **Dizi Başlığı** *(Series Title / Series)* | Onaylayan Sağlık Otoritesi | `TİTCK` *(veya `FDA`, `EMA`, `PMDA`)* |
 | **Tarih** *(Date)* | Belgenin Onay / Yayımlanma Tarihi *(YYYY-AA-GG)* | `2025-10-12` |
 | **URL** | Belgenin Doğrudan Bağlantısı | `https://www.titck.gov.tr/...` |
 | **Erişim Tarihi** *(Accessed)* | Belgeye Erişilen Tarih *(YYYY-AA-GG)* | `2026-12-04` |
@@ -64,7 +66,7 @@ Mendeley'de **Report** türü seçildiğinde onaylayan otoriteyi yazabileceğini
 | **Year / Date** | Belgenin Yayımlanma Tarihi | `2025-10-12` *(veya sadece yıl: `2025`)* |
 | **URL** | Belgenin Doğrudan Bağlantısı | `https://www.titck.gov.tr/...` |
 | **Date Accessed** | Belgeye Erişilen Tarih | `2026-12-04` |
-| **Extra** *(Zorunlu)* | Onaylayan Otorite Kodu | `collection-title: TİTCK` *(veya `collection-title: FDA` / `EMA`)* |
+| **Extra** *(Zorunlu)* | Onaylayan Otorite Kodu | `collection-title: TİTCK` *(veya `collection-title: FDA` / `EMA` / `PMDA`)* |
 
 > **Önemli Not (Mendeley):** En alttaki **Extra** kutucuğuna tam olarak `collection-title: TİTCK` (veya ilgili otorite adı) yazılmadığında kaynakça çıktısında *"TİTCK tarafından ... tarihinde yayımlandı"* ibaresindeki kurum adı görünmez.
 
@@ -75,3 +77,14 @@ Mendeley'de **Report** türü seçildiğinde onaylayan otoriteyi yazabileceğini
 * **Firma Adının Yazar Olarak Girilmesi:** Ruhsat sahibi firma adı `Yazar (Author)` alanına değil, `Kurum (Institution)` alanına yazılmalıdır.
 * **Tarih Formatı:** Gün-ay-yıl bilgilerinin doğru çevrilebilmesi için tarih alanlarına `YYYY-AA-GG` (ör. `2025-10-12`) formatında veri girilmelidir.
 * **Türkçe Karakter Kodlaması:** `.csl` dosyası üzerinde düzenleme yapılırsa dosya mutlaka **UTF-8** kodlamasıyla kaydedilmelidir.
+
+---
+
+## 4. Resmi Otorite Ürün Bilgisi (KÜB / Label / SmPC) Arama Portalları
+
+* **Türkiye (TİTCK):** [TİTCK KÜB / KT Listesi](https://www.titck.gov.tr/kubkt)
+* **ABD (FDA):**
+  * [Drugs@FDA (Onay Geçmişi ve Resmi Label PDF'leri)](https://www.accessdata.fda.gov/scripts/cder/daf/)
+  * [DailyMed (NIH – Güncel Ürün Bilgileri / SPL)](https://dailymed.nlm.nih.gov/dailymed/)
+* **Avrupa Birliği (EMA):** [EMA Medicines (EPAR ve SmPC Arama)](https://www.ema.europa.eu/en/medicines)
+* **Japonya (PMDA):** [PMDA Approved Products / Package Inserts (İngilizce)](https://www.pmda.go.jp/english/review-services/reviews/approved-information/drugs/0001.html)
